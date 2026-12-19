@@ -1,9 +1,33 @@
 # Desafio de Engenharia de Testes — RotaCerta API
 
-Comece por aqui:
+## Como executar a suíte de testes localmente
 
-1. **REGRAS.md**: regras do desafio
-2. **INSTRUCOES.md**: tarefas, critérios de avaliação e forma de entrega
-3. **docs/ESPECIFICACAO.md**: requisitos do sistema sob teste
+A suíte utiliza `pytest` com `TestClient` do FastAPI e não precisa do servidor rodando.
 
-> Tarefa T7: substitua o conteúdo deste arquivo pelas instruções de como executar a sua suíte de testes.
+### Windows (PowerShell)
+
+```powershell
+cd desafio-engenheiro-testes
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+pytest -v
+```
+
+### Linux / macOS
+
+```bash
+cd desafio-engenheiro-testes
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+pytest -v
+```
+
+### Cobertura
+
+```bash
+pytest --cov=app --cov-report=term-missing
+```
+
+Os testes de defeitos conhecidos (`DEF-01` a `DEF-06`) estão marcados com `@pytest.mark.xfail` (`xfail_strict = true` no `pytest.ini`), então a suíte finaliza sem falhas na versão atual (`passed` + `xfailed`).
